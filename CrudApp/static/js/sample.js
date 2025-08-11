@@ -1,0 +1,1 @@
+alert("Click On OK To Start Registration")

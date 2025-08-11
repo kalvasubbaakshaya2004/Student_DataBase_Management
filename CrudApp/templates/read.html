@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DataBase Page</title>
+  <link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.min.css' %}" />
+  <script type="text/javascript" src="{% static 'bootstrap.bundle.min.js' %}"></script>
+</head>
+<body>
+  <div class="container mt-5 bg-info p-4">
+    <h2 class="text-center bg-warning p-2">Student DataBase Page</h2>
+    <a href="{% url 'create' %}" class="btn btn-secondary mb-3">Register</a>
+    <table class="table table-bordered table-success text-center">
+      <thead class="table-primary">
+        <tr>
+          <th>Id</th>
+          <th>Name</th>
+          <th>Roll Number</th>
+          <th>Age</th>
+          <th>Mobile Number</th>
+          <th>Email Address</th>
+          <th>Address</th>
+          <th colspan="2">Operations</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in inn %}
+        <tr>
+          <td>{{ i.id }}</td>
+          <td>{{ i.name }}</td>
+          <td>{{ i.rollnum }}</td>
+          <td>{{ i.age }}</td>
+          <td>{{ i.mobile }}</td>
+          <td>{{ i.email }}</td>
+          <td>{{ i.address }}</td>
+          <td>
+            <a href="{% url 'update' i.id %}" class="btn btn-success btn-sm">Update</a>
+          </td>
+          <td>
+            <a href="{% url 'delete' i.id %}" class="btn btn-danger btn-sm">Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
